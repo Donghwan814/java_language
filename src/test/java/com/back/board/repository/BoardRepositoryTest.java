@@ -9,6 +9,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class BoardRepositoryTest {
     private BoardRepository repository;
 
+
     @Test
     @DisplayName("게시글 등록")
      public void save() {
