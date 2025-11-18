@@ -6,6 +6,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class BoardRepositoryTest {
@@ -29,6 +31,30 @@ class BoardRepositoryTest {
         assertEquals("허동빈", saved.getAuthor());
         assertEquals("소융 동아리 마모키", saved.getContent());
         System.out.println("save 테스트 결과 => 게시판 id: " + saved.getId() + " 작성자: " + saved.getAuthor() + " 게시판 내용: " + saved.getContent());
+    }
+
+    @Test
+    @DisplayName("게시글 조회")
+    public void find() {
+        // given // 이 값이 주어졌을 때 (게시글 객체 생성) 테스트 코드이므로 임의로 하나씩 적어서 생성
+        Board board1 = new Board(1, "허동빈", "소융 동아리 마모키");
+        Board board2 = new Board(2, "이수종", "오늘은 월요일입니다.");
+
+        Board saved1 = repository.save(board1);
+        Board saved2 = repository.save(board2);
+
+        // when (게시글 목록 모두 조회 (List 사용))
+        List<Board> boards = repository.findAll();
+
+        //then
+        assertEquals(2, boards.size()); // 게시글 사이즈 맞는지 확인
+        assertTrue(boards.contains(saved1)); // 게시글 1번이 저장되어 있는지 확인 (들어 있으므로 True)
+        assertTrue(boards.contains(saved2)); // 게시글 2번이 저장되어 있는지 확인 (들어 있으므로 True)
+
+        System.out.println("/ 번호 / 작성자 / 내용");
+        for (int i = 0; i < boards.size(); i++) { // 게시글 사이즈만큼 반복
+            System.out.println("/ 번호 : " + boards.get(i).getId() + " / 작성자 " + boards.get(i).getAuthor() + " / 내용 " + boards.get(i).getContent());
+        }
     }
 
     @AfterEach
