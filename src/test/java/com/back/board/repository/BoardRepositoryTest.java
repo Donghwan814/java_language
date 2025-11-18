@@ -53,7 +53,7 @@ class BoardRepositoryTest {
 
         System.out.println("/ 번호 / 작성자 / 내용");
         for (int i = 0; i < boards.size(); i++) { // 게시글 사이즈만큼 반복
-            System.out.println("/ 번호 : " + boards.get(i).getId() + " / 작성자 " + boards.get(i).getAuthor() + " / 내용 " + boards.get(i).getContent());
+            System.out.println("/ 번호 : " + boards.get(i).getId() + " / 작성자 : " + boards.get(i).getAuthor() + " / 내용 : " + boards.get(i).getContent());
         }
     }
 

@@ -3,7 +3,9 @@ package com.back.board.repository;
 
 import com.back.board.DAO.Board;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public class BoardImplRepository implements BoardRepository {
@@ -17,5 +19,10 @@ public class BoardImplRepository implements BoardRepository {
         board.setId(++sequence); // 게시판 번호 자동 증가
         boards.put(board.getId(), board); // Map에 저장하는 로직
         return board;
+    }
+
+    @Override
+    public List<Board> findAll() {
+        return new ArrayList<Board>(boards.values()); // ArrayList를 만들어서 Board 객체 값들을 보여줌
     }
 }
