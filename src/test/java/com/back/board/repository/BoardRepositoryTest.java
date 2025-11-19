@@ -78,7 +78,24 @@ class BoardRepositoryTest {
         Board updated = repository.findById(2); // id 2번 게시글을 repository에서 찾음
         assertEquals(newAuthor, updated.getAuthor()); // 새로 작성한 작성자가 잘 변경되었는지 확인
         assertEquals(newContent, updated.getContent()); // 새로 작성한 내용이 잘 변경되었는지 확인
-        System.out.println("/ 번호 : " + board2.getId() + "/ 새로운 작성자 : " + board2.getAuthor() + "/ 새로운 게시글 내용 : " + board2.getContent());
+        System.out.println("/ 번호 : " + board2.getId() + " / 새로운 작성자 : " + board2.getAuthor() + " / 새로운 게시글 내용 : " + board2.getContent());
+    }
+
+    @Test
+    @DisplayName("게시글 삭제")
+    public void delete() {
+        //given
+        Board board1 = new Board(1, "허동빈", "소융 동아리 마모키");
+        Board board2 = new Board(2, "이수종", "오늘은 월요일입니다.");
+
+        Board saved1 = repository.save(board1);
+        Board saved2 = repository.save(board2);
+        //when
+        repository.delete(2); // id 2번 게시글 삭제
+        //then
+        Board deleted = repository.findById(2); // 2번 게시글을 삭제하기 위해 id값 찾음
+        assertNull(deleted); // 2번 게시글이 null값이 되어 삭제 되어야 테스트 성공
+        System.out.println(saved1.getId() +"번 게시글이 삭제되었습니다.");
     }
 
     @AfterEach
