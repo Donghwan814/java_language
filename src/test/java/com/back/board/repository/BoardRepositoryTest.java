@@ -15,6 +15,7 @@ class BoardRepositoryTest {
 
     @BeforeEach
     void setUp() {
+        BoardImplRepository.clearStore();
         repository = new BoardImplRepository(); // 테스트 시작전 repository 객체 초기화
         System.out.println("테스트 시작");
     }
