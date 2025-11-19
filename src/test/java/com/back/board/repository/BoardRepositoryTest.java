@@ -91,11 +91,11 @@ class BoardRepositoryTest {
         Board saved1 = repository.save(board1);
         Board saved2 = repository.save(board2);
         //when
-        repository.delete(2); // id 2번 게시글 삭제
+        repository.delete(board2); // id 2번 게시글 삭제
         //then
         Board deleted = repository.findById(2); // 2번 게시글을 삭제하기 위해 id값 찾음
         assertNull(deleted); // 2번 게시글이 null값이 되어 삭제 되어야 테스트 성공
-        System.out.println(saved1.getId() +"번 게시글이 삭제되었습니다.");
+        System.out.println(saved2.getId() +"번 게시글이 삭제되었습니다.");
     }
 
     @AfterEach

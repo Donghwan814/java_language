@@ -45,4 +45,14 @@ public class BoardImplRepository implements BoardRepository {
 
         return updatedBoard;
     }
+
+    @Override
+    public Board delete(Board board) { // 게시글 삭제
+        Board deletedBoard = findById(board.getId());
+
+        if (deletedBoard != null) {
+            boards.remove(deletedBoard.getId());
+        }
+        return deletedBoard;
+    }
 }
