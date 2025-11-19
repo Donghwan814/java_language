@@ -57,6 +57,29 @@ class BoardRepositoryTest {
         }
     }
 
+    @Test
+    @DisplayName("게시글 수정")
+    public void update() {
+        //given
+        Board board1 = new Board(1, "허동빈", "소융 동아리 마모키");
+        Board board2 = new Board(2, "이수종", "오늘은 월요일입니다.");
+
+        Board saved1 = repository.save(board1);
+        Board saved2 = repository.save(board2);
+        //when
+        String newAuthor = "김동환";
+        String newContent = "오늘은 화요일입니다.";
+
+        saved2.setAuthor(newAuthor); // set을 통해 새로운 작성자로 변경
+        saved2.setContent(newContent); // set 통해 새로운 게시글 내용으로 변경
+
+        //then
+        Board updated = repository.findById(2); // id 2번 게시글을 repository에서 찾음
+        assertEquals(newAuthor, updated.getAuthor()); // 새로 작성한 작성자가 잘 변경되었는지 확인
+        assertEquals(newContent, updated.getContent()); // 새로 작성한 내용이 잘 변경되었는지 확인
+        System.out.println("/ 번호 : " + board2.getId() + "/ 새로운 작성자 : " + board2.getAuthor() + "/ 새로운 게시글 내용 : " + board2.getContent());
+    }
+
     @AfterEach
     public void clean() {
         repository = null;
