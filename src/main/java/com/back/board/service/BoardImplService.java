@@ -23,5 +23,4 @@ public class BoardImplService implements BoardService {
         }
         return boardRepository.save(board); // 제대로 값이 들어갔을 경우 repository에 저장
     }
-
 }
