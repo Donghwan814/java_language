@@ -8,4 +8,8 @@ public interface BoardService {
     Board save(Board board); // 게시판 등록
 
     List<Board> findAll(); // 게시글 전부 조회
+
+    Board findById(long boardId); // 게시글 번호 찾아서 수정 삭제할 때 사용할 예정
+
+    Board update(Board board);
 }

@@ -32,4 +32,27 @@ public class BoardImplService implements BoardService {
         }
         return boardRepository.findAll();
     }
+
+    @Override
+    public Board findById(long boardId) {
+        return boardRepository.findById(boardId);
+    }
+
+    @Override
+    public Board update(Board board) {
+        Board updatedBoard = findById(board.getId());
+        if(updatedBoard == null) {
+            throw new IllegalStateException("게시글 번호가 존재하지 않아 수정할 수 없습니다.");
+        }
+        if(board.getAuthor() == null || board.getAuthor().equals("")) {
+            throw new IllegalStateException("작성자 값이 비어있어 수정할 수 없습니다.");
+        }
+        if(board.getContent() == null || board.getContent().equals("")) {
+            throw new IllegalStateException("게시글 값이 비어있어 수정할 수 없습니다.");
+        } else {
+            updatedBoard.setAuthor(board.getAuthor());
+            updatedBoard.setContent(board.getContent());
+        }
+        return boardRepository.save(updatedBoard); // 새로 넣은 값을 저장
+    }
 }
