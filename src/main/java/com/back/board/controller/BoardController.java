@@ -4,10 +4,9 @@ import com.back.board.DAO.Board;
 import com.back.board.repository.BoardImplRepository;
 import com.back.board.service.BoardImplService;
 import lombok.AllArgsConstructor;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/board")
@@ -21,8 +20,13 @@ public class BoardController {
 //    }
 
     @PostMapping("/등록")
-    public Board board(@RequestBody Board board) {
+    public Board board(@RequestBody Board board) { // 바디 값에 JSON 형식으로 전달하고 올바른 값 전달시 저장
         return boardImplService.save(board);
     }
-    
+
+    @GetMapping("/목록")
+    public List<Board> boards() {
+        return boardImplService.findAll(); // 등록되어 있는 board 객체들을 리스트로 해서 리스트에 있는 목록 전체 보여줌
+    }
+
 }
