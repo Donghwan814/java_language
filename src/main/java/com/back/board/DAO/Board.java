@@ -1,6 +1,5 @@
 package com.back.board.DAO;
 
-import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -14,7 +13,7 @@ public class Board {
 
     private String content; // 게시판 내용
 
-    public Board(long id, String author, String content) {
+    public Board(Long id, String author, String content) {
         this.id = id;
         this.author = author;
         this.content = content;
