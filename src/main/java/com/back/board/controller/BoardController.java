@@ -1,7 +1,6 @@
 package com.back.board.controller;
 
 import com.back.board.DAO.Board;
-import com.back.board.repository.BoardImplRepository;
 import com.back.board.service.BoardImplService;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
@@ -31,7 +30,15 @@ public class BoardController {
 
     @PutMapping("/수정")
     public Board update(@RequestParam Long id, @RequestBody Board board) { // id값을 쿼리 파라미터 값으로 받음
+        Board updatedBoard = boardImplService.findById(id); // 해당 객체 id 값 찾음
         board.setId(id); // 해당 id 값에 있는 객체의 값을 body 값으로 바꿈
-        return boardImplService.save(board);
+        return boardImplService.update(board);
+    }
+
+    @DeleteMapping("/삭제")
+    public Board delete(@RequestParam Long id) { // id값을 쿼리 파라미터 값으로 받음
+        Board deleteBoard = boardImplService.findById(id); // 삭제할 id 값을 찾음
+        boardImplService.delete(deleteBoard); // 삭제
+        return deleteBoard;
     }
 }

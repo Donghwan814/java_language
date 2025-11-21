@@ -2,6 +2,7 @@ package com.back.board.repository;
 
 
 import com.back.board.DAO.Board;
+import org.springframework.stereotype.Repository;
 
 import java.util.ArrayList;
 import java.util.HashMap;

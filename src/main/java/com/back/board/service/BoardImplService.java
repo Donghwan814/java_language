@@ -2,6 +2,7 @@ package com.back.board.service;
 
 import com.back.board.DAO.Board;
 import com.back.board.repository.BoardRepository;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 
