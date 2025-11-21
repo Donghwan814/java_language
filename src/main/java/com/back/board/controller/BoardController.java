@@ -29,4 +29,9 @@ public class BoardController {
         return boardImplService.findAll(); // 등록되어 있는 board 객체들을 리스트로 해서 리스트에 있는 목록 전체 보여줌
     }
 
+    @PutMapping("/수정")
+    public Board update(@RequestParam Long id, @RequestBody Board board) { // id값을 쿼리 파라미터 값으로 받음
+        board.setId(id); // 해당 id 값에 있는 객체의 값을 body 값으로 바꿈
+        return boardImplService.save(board);
+    }
 }
