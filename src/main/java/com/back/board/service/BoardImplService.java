@@ -5,6 +5,7 @@ import com.back.board.repository.BoardRepository;
 
 import java.util.List;
 
+@Service
 public class BoardImplService implements BoardService {
 
     public BoardImplService(BoardRepository repository) {

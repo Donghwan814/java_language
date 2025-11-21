@@ -8,6 +8,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+@Repository
 public class BoardImplRepository implements BoardRepository {
 
     private static final Map<Long, Board> boards = new HashMap<Long, Board>(); // Board 객체를 Map 형태의 key, value 형태로 해서 받고 HashMap 객체 생성해서 저장
