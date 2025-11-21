@@ -11,5 +11,5 @@ public interface BoardService {
 
     Board findById(long boardId); // 게시글 번호 찾아서 수정 삭제할 때 사용할 예정
 
-    Board update(Board board);
+    Board update(Board board); // 게시글 수정
 }

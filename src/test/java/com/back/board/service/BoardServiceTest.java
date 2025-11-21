@@ -85,7 +85,7 @@ class BoardServiceTest {
         String newAuthor = "탁영준";
         String newContent = "오늘은 수요일입니다.";
 
-        Board board = service.findById(3); // 99번 게시글을 찾음
+        Board board = service.findById(99); // 99번 게시글을 찾음
         if (board == null) { // 99번 게시글이 없으면 에러 출력 (99번 게시글 번호는 존재하지 않으므로 오류 나옴)
             throw new IllegalStateException("수정하시는 게시글 번호가 존재하지 않습니다.");
         }
@@ -101,6 +101,29 @@ class BoardServiceTest {
 
         System.out.println("내용 : " + board.getContent());
         System.out.println("작성자 : " + board.getAuthor());
+    }
+
+    @Test
+    @DisplayName("게시글 삭제할건데 번호로 찾고 없으면 오류 뜰거고 있으면 게시글 삭제")
+    void delete() {
+        //given 리스트로 객체들 생성해서 저장
+        List<Board> boards = new ArrayList<>();
+        boards.add(new Board(1, "허동빈", "소융 동아리 마모키"));
+        boards.add(new Board(2, "이수종", "오늘은 월요일입니다."));
+        boards.add(new Board(3, "김동환", "오늘은 화요일입니다."));
+
+        for (Board board : boards) {
+            service.save(board);
+        }
+        //when
+        Board board = service.findById(3); // 3번 게시글 찾음
+        if (board == null) {
+            throw new IllegalStateException("게시글 번호가 존재하지 않아 게시글을 삭제할 수 없습니다.");
+        }
+        //then
+        service.delete(board);
+        assertNull(service.findById(3)); // 3번 게시글이 삭제됐는지 검증해서 삭제가 되지 않았을 경우 검증 오류
+        System.out.println(board + "번 게시글이 삭제되었습니다,");
     }
 
     @AfterEach
