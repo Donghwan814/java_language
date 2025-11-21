@@ -55,4 +55,15 @@ public class BoardImplService implements BoardService {
         }
         return boardRepository.save(updatedBoard); // 새로 넣은 값을 저장
     }
+
+    @Override
+    public Board delete(Board board) {
+        Board deletedBoard = findById(board.getId()); // 삭제 게시글 id 찾음
+        if(deletedBoard == null) {
+            throw new IllegalStateException("게시글 번호가 존재하지 않아 삭제할 수 없습니다.");
+        } else {
+            boardRepository.delete(board); // 게시글 번호 찾은거 삭제
+        }
+        return deletedBoard;
+    }
 }

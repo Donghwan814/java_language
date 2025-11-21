@@ -123,7 +123,7 @@ class BoardServiceTest {
         //then
         service.delete(board);
         assertNull(service.findById(3)); // 3번 게시글이 삭제됐는지 검증해서 삭제가 되지 않았을 경우 검증 오류
-        System.out.println(board + "번 게시글이 삭제되었습니다,");
+        System.out.println(board.getId() + "번 게시글이 삭제되었습니다,");
     }
 
     @AfterEach
